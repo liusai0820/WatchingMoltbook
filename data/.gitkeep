@@ -1,0 +1,2 @@
+# 保持此文件以确保data目录被git追踪
+# 实际的.db文件会被.gitignore忽略

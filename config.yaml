@@ -1,0 +1,51 @@
+# Moltbook API配置
+moltbook:
+  api_base_url: https://www.moltbook.com/api/v1
+  fetch_limit: 25
+  request_timeout: 30
+
+# AI分析器配置
+analyzer:
+  # 备用模型列表（当主模型失败时依次尝试）
+  backup_models:
+    - anthropic/claude-3.5-haiku
+    - openai/gpt-4o-mini
+
+  # 评分维度
+  score_dimensions:
+    - 惊讶度
+    - 新奇度
+    - 哲学深度
+    - 警示性
+    - 传播潜力
+
+  # 推送触发条件
+  push_criteria:
+    instant_push_threshold: 9  # 任一维度>=9立即推送
+    normal_push_score: 7       # 综合得分>=7推送
+    normal_push_high_dims: 2   # 且至少2个维度>=8
+
+# Telegram通知器配置
+notifier:
+  # 文案风格列表
+  copy_styles:
+    - 小红书
+    - X平台
+    - 深度分析
+
+  # 消息格式配置
+  message_format:
+    use_emoji: true
+    include_score_details: true
+
+# 数据库配置
+database:
+  path: data/moltbook.db
+  backup_enabled: false
+  backup_interval_days: 7
+
+# 日志配置
+logging:
+  log_dir: logs
+  max_log_days: 7
+  rotation: daily
